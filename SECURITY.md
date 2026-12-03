@@ -17,7 +17,8 @@ Use **[private vulnerability reporting](https://github.com/dotgibson/dotfiles-Ar
 rather than a public issue. Please don't open a public issue for anything that would
 expose a credential or a working attack against a user's machine.
 
-If private reporting is unavailable, email the address in the README's Contact section.
+If private reporting is unavailable, open a public issue that asks for a private contact
+and says nothing about the problem itself.
 
 ## What is in scope
 
