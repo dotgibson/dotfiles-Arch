@@ -194,6 +194,10 @@ Entries below therefore cover the **Arch OS-native layer only**: `bootstrap.sh`,
 
 ### Changed
 
+- **This repo is now community-maintained.** It still receives every Core release, but
+  new tools and features land first on dotfiles-MacBook, dotfiles-Windows and
+  dotfiles-Debian. The README opens with a note saying so.
+
 - **`bootstrap.sh` runs on Core's bootstrap driver** (dotgibson/dotfiles-core#976, #986;
   vendored here since v7.4.0). The file now declares what it is (`BOOTSTRAP_OS=arch`,
   `BOOTSTRAP_STRICT_DEFAULT=1` — a package that did not install is exit 1, always, as
