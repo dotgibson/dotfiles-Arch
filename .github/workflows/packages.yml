@@ -51,7 +51,7 @@ jobs:
     name: test suite — resolve package names (no install)
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    container: archlinux:latest@sha256:7ce4d7b3fadf988721f261c0905557907eaa30f6edc3ada279b0515cdfe567bc
+    container: archlinux:latest@sha256:41533ff3bb032b592d715e3b9cb77853bb2135778af096eb618cec6e80eac08c
     steps:
       - name: Install job deps
         # Full -Syu, never a bare -Sy: the repo's own golden rule, and a partial
