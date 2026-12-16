@@ -33,10 +33,9 @@ on:
   push:
     branches: [main]
     paths: ['install/packages.txt', 'test/**', 'Makefile', '.github/workflows/packages.yml']
-  schedule:
-    # Sun 07:00 UTC — a free fleet slot (web Sat 08:00, arch claude-routines Sat
-    # 10:00, core Tue, Defense Wed, htpx Thu, Offense Fri).
-    - cron: "0 7 * * 0"
+  # No schedule: this repo is community-maintained (see README). An upstream package
+  # change now surfaces on the next PR, usually the Core sync PR, or on a hand run
+  # from the Actions tab.
   workflow_dispatch:
 
 permissions:

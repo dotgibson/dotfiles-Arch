@@ -194,6 +194,10 @@ Entries below therefore cover the **Arch OS-native layer only**: `bootstrap.sh`,
 
 ### Changed
 
+- **Lighter CI for a community-maintained repo.** The weekly scheduled runs of the
+  bootstrap and package checks are gone, and so is the weekly Claude routine. Every check
+  still runs on pull requests and pushes, so a Core sync PR is gated as before.
+
 - **`bootstrap.sh` runs on Core's bootstrap driver** (dotgibson/dotfiles-core#976, #986;
   vendored here since v7.4.0). The file now declares what it is (`BOOTSTRAP_OS=arch`,
   `BOOTSTRAP_STRICT_DEFAULT=1` — a package that did not install is exit 1, always, as

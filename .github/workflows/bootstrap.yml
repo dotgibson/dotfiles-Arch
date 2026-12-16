@@ -14,13 +14,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-  # For packages-check ONLY, and it is the reason that job is worth having. A package
-  # rename or drop upstream breaks this repo's list with NOBODY having edited the repo,
-  # so a gate that fires only on pull_request cannot see the failure it exists to catch —
-  # it would go red on the next unrelated PR, blaming a change that did not cause it.
-  # Core's bootstrap-test.yml recommends pairing packages_check with a schedule for this.
-  schedule:
-    - cron: "17 6 * * 2"
+  # No schedule: this repo is community-maintained (see README). An upstream package
+  # change now surfaces on the next PR, usually the Core sync PR, or on a hand run
+  # from the Actions tab.
 
 permissions:
   contents: read
