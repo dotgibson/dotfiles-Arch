@@ -29,10 +29,10 @@ name: packages
 
 on:
   pull_request:
-    paths: ['install/packages.txt', 'test/**', 'Makefile', '.github/workflows/packages.yml']
+    paths: ['install/packages.txt', 'install/desktop-packages.txt', 'test/**', 'Makefile', '.github/workflows/packages.yml']
   push:
     branches: [main]
-    paths: ['install/packages.txt', 'test/**', 'Makefile', '.github/workflows/packages.yml']
+    paths: ['install/packages.txt', 'install/desktop-packages.txt', 'test/**', 'Makefile', '.github/workflows/packages.yml']
   # No schedule: this repo is community-maintained (see README). An upstream package
   # change now surfaces on the next PR, usually the Core sync PR, or on a hand run
   # from the Actions tab.
