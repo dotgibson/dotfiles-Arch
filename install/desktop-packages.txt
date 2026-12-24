@@ -12,6 +12,8 @@ polybar            # the bar
 picom              # translucency and rounded corners, no GPU needed
 alacritty          # terminal
 rofi               # app launcher on alt-/
+xfce4-panel        # the menu bar that appears at the top edge
+xdotool            # shows and hides it with the pointer
 feh                # wallpaper
 fontconfig         # fc-list, fc-cache: the bar registers its own cap font
 xorg-xrdb          # DPI setting
