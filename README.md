@@ -130,7 +130,8 @@ exec zsh
 submodule step. `bootstrap.sh` is idempotent: it does a full `pacman -Syu`,
 installs the package list, and symlinks Core + the Arch layer into place. Flags:
 `--dry-run` (preview everything, change nothing), `--links-only` (re-link without
-touching `pacman`), `--no-flatpak`, `--only`/`--skip` (wire a subset of module
+touching `pacman`), `--no-flatpak`, `--desktop` (also install the i3 desktop, reached
+over RDP), `--only`/`--skip` (wire a subset of module
 groups). Run `./bootstrap.sh --help` for the full list.
 
 Local checks live in the root `Makefile`, which speaks the fleet-wide `make`

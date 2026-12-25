@@ -195,6 +195,28 @@ bootstrap_check() {
   return 0
 }
 
+# ── the desktop (--desktop) ───────────────────────────────────────────────────
+# Declaring this is what turns Core's --desktop on: the packages here, then Core installs the
+# bar's font, enables xrdp and links the configs (core/linux-desktop/README.md).
+# shellcheck disable=SC2329
+bootstrap_desktop() {
+  blib_say "desktop packages (from install/desktop-packages.txt)"
+  local -a pkgs=()
+  blib_read_pkgs_into pkgs "$DOTFILES/install/desktop-packages.txt" || {
+    blib_note_fail "desktop: install/desktop-packages.txt is not readable — no desktop packages installed"
+    return 0
+  }
+  # The system is current from bootstrap_provision's -Syu, so -S is not a partial upgrade.
+  if ! blib_priv pacman -S --needed --noconfirm "${pkgs[@]}"; then
+    local p
+    for p in "${pkgs[@]}"; do
+      blib_priv pacman -S --needed --noconfirm "$p" ||
+        blib_note_fail "desktop package '$p' — did not install: pacman -Ss $p"
+    done
+  fi
+  blib_build_xrdp
+}
+
 # ── the pacman phase (full runs only; the driver runs it under the sudo keepalive) ─
 # shellcheck disable=SC2329
 bootstrap_provision() {

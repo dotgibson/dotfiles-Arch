@@ -1,0 +1,32 @@
+# install/desktop-packages.txt — the opt-in desktop (`./bootstrap.sh --desktop`).
+#
+# i3, the three-island bar and a translucent terminal, reached over RDP. The configs, the
+# font and the services are Core's (core/linux-desktop/README.md); only the names are here.
+# xrdp is only in the AUR, so Core's blib_build_xrdp builds it from pinned source.
+# The last group is what that build needs on top of base-devel.
+
+i3-wm              # tiling window manager
+i3lock             # the lock item in the power menu
+xss-lock           # locks the screen when logind asks
+polybar            # the bar
+picom              # translucency and rounded corners, no GPU needed
+alacritty          # terminal
+rofi               # app launcher on alt-/
+xfce4-panel        # the menu bar that appears at the top edge
+xdotool            # shows and hides it with the pointer
+feh                # wallpaper
+fontconfig         # fc-list, fc-cache: the bar registers its own cap font
+xorg-xrdb          # DPI setting
+xorg-xsetroot      # solid background
+xorg-xrandr        # resize
+xorg-xev           # reruns the layout on a resize
+xorg-xdpyinfo      # screen size
+xorg-xprop         # the front-app label
+mesa-utils         # glxinfo: picks the GPU or software look
+xorg-server        # the X server xrdp starts
+git                # fetches the pinned source
+nasm               # xrdp build
+libxfixes          # xrdp build
+libxrandr          # xrdp build
+libxkbfile         # xrdp build
+xorg-server-devel  # xorgxrdp build
