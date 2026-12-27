@@ -28,7 +28,14 @@ command -v clip-paste >/dev/null && alias pbpaste='clip-paste'
 # that costs startup and wins nothing.
 
 # ── conveniences ──────────────────────────────────────────────────────────────
-alias dotsync='cd "$HOME/dotfiles-Arch"'                # jump to this repo
+# This checkout, wherever it was cloned: the layer is sourced through a symlink into the repo.
+_arch_repo="${${(%):-%N}:A:h:h}"
+if [[ -d "$_arch_repo/os" && -f "$_arch_repo/bootstrap.sh" ]]; then
+  alias dotsync="cd ${(q)_arch_repo}"
+else
+  alias dotsync='cd "$HOME/dotfiles-Arch"'   # fallback: the documented clone path
+fi
+unset _arch_repo
 command -v op >/dev/null 2>&1 && alias opsignin='eval "$(op signin)"'
 alias localip='ip -brief -4 addr show scope global'     # iface + LAN IP(s)
 

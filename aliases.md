@@ -47,7 +47,7 @@ reference (modern CLI, git, safety nets) that applies on every machine.
 | ---------- | ------------------------------------- | -------------------- |
 | `pbcopy`   | `clip`                                | clip available       |
 | `pbpaste`  | `clip-paste`                          | clip-paste available |
-| `dotsync`  | `cd "$HOME/dotfiles-Arch"`            | always               |
+| `dotsync`  | `cd` to this checkout                 | always               |
 | `opsignin` | `eval "$(op signin)"`                 | 1Password CLI        |
 | `localip`  | `ip -brief -4 addr show scope global` | always               |
 | `open`     | `explorer.exe`                        | WSL2                 |
