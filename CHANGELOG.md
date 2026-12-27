@@ -23,6 +23,8 @@ Entries below therefore cover the **Arch OS-native layer only**: `bootstrap.sh`,
 
 ### Added
 
+- **The desktop shows Arch's own wallpaper** (`install/desktop-packages.txt`), so a box
+  is recognisable at a glance over RDP.
 - **`./bootstrap.sh --desktop` installs the i3 desktop, reached over RDP**
   (`install/desktop-packages.txt`, `bootstrap_desktop()`). The configs, the bar's font and
   the services are Core's (`core/linux-desktop/`), so this needs the Core release that ships
@@ -132,6 +134,8 @@ Entries below therefore cover the **Arch OS-native layer only**: `bootstrap.sh`,
 
 ### Fixed
 
+- **`dotsync` finds this checkout wherever it was cloned**, instead of assuming
+  `~/dotfiles-Arch`.
 - **The Go fallback installs Go before it uses it.** On a box with no `go`, bootstrap's
   `mise exec go@latest` arm never fetched a toolchain: Core's `mise/config.toml` sets
   `auto_install = false`, and mise 2026.10.7 carries that into `exec_auto_install`. So the

@@ -15,6 +15,7 @@ rofi               # app launcher on alt-/
 xfce4-panel        # the menu bar that appears at the top edge
 xdotool            # shows and hides it with the pointer
 feh                # wallpaper
+archlinux-wallpaper # the picture it shows
 fontconfig         # fc-list, fc-cache: the bar registers its own cap font
 xorg-xrdb          # DPI setting
 xorg-xsetroot      # solid background
