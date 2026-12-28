@@ -30,7 +30,8 @@
 
 - [ ] No `pacman -Sy <pkg>` was introduced anywhere (partial-upgrade footgun — the
       only sanctioned `-Sy` in this repo is the `archlinux-keyring` refresh in SETUP.md)
-- [ ] Anything AUR-only is a documented `paru -S …` hint, not an automated build
+- [ ] Anything AUR-only is a SHA-256-pinned download (`install/tool-assets.tsv`) or a
+      documented `paru -S …` hint, never an automated AUR build
 
 ## Notes
 

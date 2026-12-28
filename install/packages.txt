@@ -30,18 +30,9 @@ xh             # HTTPie-style HTTP client (curl companion)
 doggo          # DNS client (now in `extra` — was AUR/go until 2025)
 go-yq          # yq — mikefarah's *Go* yq. Binary is `yq`. NOT the Arch `yq`
                # package, which is the unrelated Python jq-for-YAML tool.
-# The rest of core-doctor's set is not in the official repos: sesh is go-installed
-# best-effort by bootstrap.sh; op (1Password CLI) is AUR-only, so bootstrap just
-# prints the paru/install hint rather than installing it. viddy (the watch
-# replacement, HAVE_VIDDY-gated) is the same story — a Rust CLI that lives only in
-# the AUR, and since we build no AUR helper and install no rust toolchain here,
-# bootstrap prints `paru -S viddy` instead of installing it. carapace is a printed
-# hint too, but for a stronger reason: `go install` cannot work for ANY version of
-# it (replace directives + uncommitted generated sources), and hand-placing the
-# upstream binary in ~/.local/bin would shadow a later `paru -S carapace-bin` —
-# see bootstrap.sh's carapace block, and core/PORTING-MATRIX.md's carapace footnote ²⁷.
-# Native route for all four, if you already run paru:
-#   paru -S carapace-bin sesh-bin 1password-cli viddy
+# Four of core-doctor's tools are not in the official repos, so they are not here:
+# viddy, carapace and op are pinned downloads and sesh is go-installed, all by
+# bootstrap.sh. See its "NOT in the official repos" block for how to use the AUR instead.
 # jujutsu/difftastic/ast-grep used to be left out here as "opt-in" — but
 # os/arch.capabilities deliberately declares no TOOLS_OPTIN (Arch packages all three
 # in `extra`, so the matrix gives no delta), so core-doctor falls back to Core's
@@ -51,6 +42,17 @@ go-yq          # yq — mikefarah's *Go* yq. Binary is `yq`. NOT the Arch `yq`
 jujutsu        # jj — git-compatible VCS, additive (HAVE_JJ-gated aliases)
 difftastic     # difft — structural diff, on-demand `git dft`; delta stays the pager
 ast-grep       # structural code search/rewrite — probed for core-doctor, no flag/alias
+# The set Core calls opt-in by default. Installed here so the box matches Fedora and
+# openSUSE; os/arch.capabilities says TOOLS_OPTIN=none, so a missing one shows as ✗.
+ouch           # one command for every archive format (HAVE_OUCH)
+jnv            # interactive jq
+lnav           # log viewer / merger
+gping          # ping with a graph
+hyperfine      # command benchmarking
+watchexec      # run a command when files change
+shellcheck     # shell linter (also `make lint` in every dotfiles repo)
+shfmt          # shell formatter
+git-absorb     # fold staged fixes into the commits they belong to
 
 # ── prompt / history / runtime mgr / file mgr (in repos on Arch) ─
 starship       # prompt   (Fedora installs this from upstream; Arch packages it)
@@ -93,6 +95,13 @@ tree-sitter-cli # nvim-treesitter (main) compiles parsers locally — needs CLI 
 # ── pacman quality-of-life helpers (used by os/arch.zsh) ──────
 pacman-contrib # provides checkupdates, paccache, rankmirrors
 reflector      # rank/refresh mirrorlist (run manually; see os/arch.zsh notes)
+
+# ── what Mason needs to unpack its downloads ──────────────────
+unzip          # clangd, stylua, terraform-ls, tflint and kotlin-language-server ship as
+               # .zip; without it Mason fails each with `Could not find executable "unzip"`
+luacheck       # nvim-lint's Lua linter, from pacman and not Mason: Mason builds it with
+               # luarocks, which runs Lua 5.5 here, and luacheck cannot load under 5.5.
+               # Arch's package brings its own Lua 5.4.
 
 # ── misc useful ───────────────────────────────────────────────
 curl

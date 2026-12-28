@@ -74,6 +74,8 @@ SCHEDULER_UNIT_DIR=~/.config/systemd/user
 # which tested for a BINARY standing in for a claim about a DISTRO. Apply with `up`.
 
 # ── optional tools ────────────────────────────────────────────────────────────
-# NO TOOLS_OPTIN. PORTING-MATRIX.md's ²¹ cells show Arch PACKAGES jj and ast-grep in
-# the official repositories, so there is no delta from Core's _CORE_DOCTOR_OPTIN
-# default and a declared list would be a copy that can only drift.
+# NOTHING IS OPT-IN HERE. This repo installs every tool core-doctor probes (pacman for most,
+# bootstrap.sh for viddy, carapace, op and sesh), so a missing one is a failed install and
+# must show as ✗, not as Core's default `·`. `none` is the explicit empty set
+# (dotgibson/dotfiles-core#1259); an EMPTY value would mean "not declared".
+TOOLS_OPTIN=none

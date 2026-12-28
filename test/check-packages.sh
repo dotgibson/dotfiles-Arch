@@ -31,8 +31,8 @@
 #     that needs no package manager, so `make test` is not a no-op off-Arch.
 #
 # WHAT IT DOES NOT CHECK: the AUR. `pacman -Si` sees the official repos only, which is
-# the right scope — install/packages.txt is the pacman list, and the four AUR-only tools
-# (carapace, sesh, op, viddy) are printed hints in bootstrap.sh, not entries here. So an
+# the right scope — install/packages.txt is the pacman list, and the four tools
+# outside it (carapace, sesh, op, viddy) are fetched by bootstrap.sh, not entries here. So an
 # unresolved name below means "gone from core/extra", which may mean it moved TO the AUR;
 # the failure text says so.
 #
@@ -148,8 +148,8 @@ cat >&2 <<'EOF'
 
 An unresolved name on a ROLLING release is one of:
   • a rename    — find the new name (pacman -Ss <fragment>) and update install/packages.txt
-  • a move      — it went to the AUR; drop it here and print a `paru -S` hint in
-                  bootstrap.sh instead, the way carapace/sesh/op/viddy already are
+  • a move      — it went to the AUR; drop it here and fetch it in bootstrap.sh
+                  instead, the way carapace/sesh/op/viddy already are
   • a drop      — gone upstream; remove it, or install it out-of-band in bootstrap.sh
   • a typo      — fix it
 Cross-check at https://archlinux.org/packages/
