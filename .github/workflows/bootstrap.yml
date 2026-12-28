@@ -28,7 +28,12 @@ jobs:
       image: archlinux:latest
       # Full sync+upgrade, not -Sy: a partial upgrade can pull a zsh newer than the
       # base image's libs. --needed skips already-present bash.
-      prep: "pacman -Syu --noconfirm --needed bash zsh"
+      #
+      # The second half switches off the pinned downloads (viddy, carapace, op) in the
+      # provision-stub job ONLY, which is the one job that sets PROVISIONER. Its curl writes
+      # junk bytes, so all three are rightly refused on SHA-256, and this bootstrap exits 1 on
+      # any miss. Core's suite covers the refusal; the unstubbed weekly run really downloads.
+      prep: "pacman -Syu --noconfirm --needed bash zsh && { [ -z \"${PROVISIONER+set}\" ] || export DOTFILES_TOOL_ASSETS=0; }"
       # Run provision() for real, with package managers and downloaders replaced by
       # logging no-ops (dotgibson/dotfiles-core#575). --links-only returns BEFORE
       # provision() is entered, so package installation, retries, upstream installers,
