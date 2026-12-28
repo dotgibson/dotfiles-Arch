@@ -34,8 +34,8 @@ things actually worth reporting are:
   [dotfiles-core](https://github.com/dotgibson/dotfiles-core)) — a downgraded algorithm list,
   or a `StrictHostKeyChecking`/`UserKnownHostsFile` relaxation escaping the commented
   throwaway-lab template into an active block.
-- **Supply chain** — the unpinned `go install` of `carapace`/`sesh` in `provision()`
-  (best-effort, `$HOME`-scoped, and overridable via `CARAPACE_VERSION`/`SESH_VERSION`;
+- **Supply chain** — the unpinned `go install` of `sesh` in `provision()`
+  (best-effort, `$HOME`-scoped, and overridable via `SESH_VERSION`;
   the AUR route is the version-controlled alternative), or a workflow pinned somewhere
   it should not be.
 - **Committed secrets** — see below.

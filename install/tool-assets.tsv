@@ -1,0 +1,14 @@
+# install/tool-assets.tsv — pinned release downloads for the tools Arch has only in the AUR
+# and Core's own table does not carry. bootstrap.sh hands this file to Core's
+# blib_install_tool_assets, so the columns are those of core/lib/tool-assets.tsv
+# (TAB-separated), and a download whose SHA-256 differs is refused.
+#
+# To bump: change the version on both rows, then the hashes.
+#   carapace  the release's checksums.txt lists both
+#   op        the AUR 1password-cli PKGBUILD lists both hashes; check op.sig inside the zip
+#             against 1Password's key 3FEF9748469ADBE15DA7CA80AC2D62742012EA22 as well
+# name	version	arch	libc	bins	sha256	url
+carapace	1.8.0	x86_64	any	carapace	6883bb61fe88a8f56c7b74bc9ff68445791ee22697f705b59a063443d8ffc8ad	https://github.com/carapace-sh/carapace-bin/releases/download/v{V}/carapace-bin_{V}_linux_amd64.tar.gz
+carapace	1.8.0	aarch64	any	carapace	d501dfb17f3d1fe32d71e2a3704ef92572fc407f90fa9684d07c64f50d9d2fe4	https://github.com/carapace-sh/carapace-bin/releases/download/v{V}/carapace-bin_{V}_linux_arm64.tar.gz
+op	2.44.0	x86_64	any	op	1a4ee124f17d306bb280916be7cb51b0ff897944f776f2110d2d19b05b54824c	https://cache.agilebits.com/dist/1P/op2/pkg/v{V}/op_linux_amd64_v{V}.zip
+op	2.44.0	aarch64	any	op	8f16080e2a947bdc41b50c1169eb02c1b8a2aacda5a326ffbc67cc3833182c4a	https://cache.agilebits.com/dist/1P/op2/pkg/v{V}/op_linux_arm64_v{V}.zip

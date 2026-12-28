@@ -187,6 +187,9 @@ bootstrap_check() {
   _arch_packages
   blib_say "would run: pacman -Syu, then install ${#PKGS[@]} packages from install/packages.txt"
   blib_say "would install: ${PKGS[*]}"
+  # Honour BLIB_DRY themselves: they name each download and fetch nothing.
+  blib_install_tool_assets viddy
+  BLIB_TOOL_ASSETS="$DOTFILES/install/tool-assets.tsv" blib_install_tool_assets carapace op
   # Spelled as `if` blocks, not `((x)) && say …`: under `set -e` + the ERR trap a
   # false guard makes the whole && list return non-zero, which is exactly the kind
   # of "failed but harmless" status this script reports loudly.
@@ -267,18 +270,24 @@ bootstrap_provision() {
   # official repos (extra), so they live in packages.txt — no upstream-installer
   # block here. That's the Arch payoff: one package manager, no curl|sh fallbacks.
 
-  # ── the few core-doctor tools NOT in the official repos (AUR / Go) ──────────
-  # carapace, sesh and op are all absent from Arch's official repos (doggo moved into
-  # `extra` — it's in packages.txt now), and this bootstrap deliberately builds NO AUR
-  # helper (paru is a documented manual step below). What that means differs per tool,
-  # so they are handled three different ways rather than one:
-  #   • sesh     — has a working Go route, so it is built from source below: best-effort,
-  #                never fatal under `set -e`. The AUR `sesh-bin` is not needed.
-  #   • carapace — has NO Go route at all, for any version (see its block below), so it is
-  #                a printed `paru` hint instead, like viddy and op.
-  #   • op       — proprietary, no Go route either; printed hint.
-  # If you already run paru, the native route for all three is:
-  #   paru -S carapace-bin sesh-bin 1password-cli
+  # ── the few core-doctor tools NOT in the official repos ─────────────────────
+  # viddy, carapace, op and sesh are all absent from core/extra, and this bootstrap
+  # deliberately builds NO AUR helper (paru is a documented manual step below). They used
+  # to be printed `paru -S …` hints, which meant a finished bootstrap still left the box
+  # without them. Now:
+  #   • viddy          — Core's pinned release binary (core/lib/tool-assets.tsv).
+  #   • carapace, op   — this repo's pinned release binaries (install/tool-assets.tsv), read
+  #                      by the same Core helper: SHA-256-checked, into ~/.local/bin.
+  #   • sesh           — built from source with Go, below: best-effort, never fatal.
+  # Any of them already on PATH (an AUR package, a hand install) is left alone.
+  #
+  # THE COST: nothing upgrades a pinned download, and ~/.local/bin comes ahead of
+  # /usr/bin. To move one to the AUR, delete the copy in ~/.local/bin first:
+  #   rm ~/.local/bin/viddy && paru -S viddy
+  #   (carapace is `carapace-bin` there, op is `1password-cli`, sesh is `sesh-bin`)
+  blib_install_tool_assets viddy
+  BLIB_TOOL_ASSETS="$DOTFILES/install/tool-assets.tsv" blib_install_tool_assets carapace op
+
   # NOTE: `go install` drops binaries in $GOBIN (defaults to ~/go/bin), which is
   # NOT on the shell PATH (the Core shell layer prefixes ~/.local/bin + ~/.cargo/
   # bin). Pin GOBIN=~/.local/bin so the tools land somewhere already on PATH —
@@ -289,8 +298,7 @@ bootstrap_provision() {
   # tool it downloads (core/scripts/tool-versions.env); this path cannot reuse that
   # machinery because it builds from source rather than fetching a release asset.
   # Pin deliberately by exporting SESH_VERSION (e.g. v2.19.0), or prefer the AUR
-  # route above, which is version-controlled by the PKGBUILD. (There is no
-  # CARAPACE_VERSION: carapace has no working Go route at any version — see below.)
+  # route above, which is version-controlled by the PKGBUILD.
   local go_log="${TMPDIR:-/tmp}/dotfiles-go-install.$$.log"
   _dotfiles_go_install() { # <import-path> <version> <binary-name>
     [ "$#" -ge 3 ] || return 0
@@ -315,58 +323,12 @@ bootstrap_provision() {
     fi
     return 0
   }
-  blib_say "core-doctor extras not in Arch repos (best-effort via Go)"
+  blib_say "sesh (not in Arch repos; best-effort via Go)"
   # /v2 module path is required for sesh
   _dotfiles_go_install github.com/joshmedeski/sesh/v2 "${SESH_VERSION:-latest}" sesh
-  # carapace is AUR-only here, and — unlike sesh — CANNOT be go-installed at all. Two
-  # independent blockers, both properties of how the module is built rather than a break
-  # to wait out. core/PORTING-MATRIX.md's carapace footnote ²⁷ — vendored in this tree —
-  # carries the full story and the evidence. The blockers:
-  #   1. Its go.mod carries `replace` directives, and `go install pkg@version` refuses any
-  #      module that does, because a replace would make the build differ from building it
-  #      as the main module.
-  #   2. The generated sources (pkg/{actions,conditions}/*_generated.go) are not committed;
-  #      cmd/carapace/main.go's `go:generate` lines produce them.
-  # Checked across the whole tag history: 184 of 184 tags (v0.0.3 2020-08-31 → v1.7.3
-  # 2026-06-30) carry a `replace`, and 0 commit the generated sources — so pinning an older
-  # @version does not help either. The old `_dotfiles_go_install ...carapace@latest` call
-  # here therefore failed on EVERY bootstrap, invisibly — at the time the helper discarded
-  # the explanation to /dev/null (it writes to a log now, but the call is gone either way)
-  # — and the run just never produced a carapace.
-  #
-  # A hint rather than an install, deliberately — and Arch is the one target where that is
-  # the RIGHT answer rather than a concession. Elsewhere in the fleet (Fedora/openSUSE/Debian)
-  # bootstrap installs upstream's release artifact, accepting that nothing then upgrades it.
-  # Here a real, upgradable package exists (AUR `carapace-bin`, which repackages that same
-  # upstream tarball and which `paru -Syu` refreshes), so lifting the binary out of the
-  # tarball by hand would be strictly worse: it lands in ~/.local/bin, which the Core shell
-  # layer puts AHEAD of /usr/bin, so a later `paru -S carapace-bin` would be silently
-  # shadowed by the stale hand-placed copy forever. Printing the hint keeps the one good
-  # path good. Same shape as viddy and op below.
-  #
-  # `carapace-bin` is the package to name, not `carapace`: the AUR carries both, and the
-  # bare `carapace` is a from-source build (x86_64 only, makedepends=go, and its build()
-  # runs the same `go generate` dance). `carapace-bin` provides/conflicts `carapace`, covers
-  # x86_64/aarch64/i686, and just installs the prebuilt binary.
-  if ! command -v carapace >/dev/null 2>&1; then
-    echo "   carapace: not found — install the AUR 'carapace-bin' pkg (e.g. 'paru -S carapace-bin') for shell completions. NOT 'go install': impossible for any version — see core/PORTING-MATRIX.md's carapace footnote"
-  fi
-  # viddy (watch->viddy alias, HAVE_VIDDY-guarded) is a Rust CLI, AUR-only on Arch. This
-  # bootstrap builds no AUR helper and installs no rust toolchain (see packages.txt), so
-  # it's a manual step — like op below:
-  #   paru -S viddy      (or, with a rust toolchain: cargo install viddy)
-  if ! command -v viddy >/dev/null 2>&1; then
-    echo "   viddy: not found — install the AUR 'viddy' pkg (e.g. 'paru -S viddy')" \
-         "for the watch replacement, or 'cargo install viddy' with a rust toolchain"
-  fi
-  # op (1Password CLI) is proprietary — no Go route. On Arch it's the AUR
-  # `1password-cli` package, whose PKGBUILD verifies AgileBits' PGP key
-  # 3FEF9748469ADBE15DA7CA80AC2D62742012EA22 (if the build complains, first run:
-  #   gpg --recv-keys 3FEF9748469ADBE15DA7CA80AC2D62742012EA22).
-  if ! command -v op >/dev/null 2>&1; then
-    echo "   op: 1Password CLI not found — install the AUR '1password-cli' pkg" \
-         "(e.g. 'paru -S 1password-cli') or see https://developer.1password.com/docs/cli"
-  fi
+  # carapace is NOT in this Go block because `go install` cannot build it at any version
+  # (replace directives, uncommitted generated sources): core/PORTING-MATRIX.md, carapace
+  # footnote ²⁷.
 
   # ── WSL: install /etc/wsl.conf (systemd + default user + interop) ───────────
   if ((IS_WSL)); then

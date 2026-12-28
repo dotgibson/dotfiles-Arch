@@ -23,6 +23,14 @@ Entries below therefore cover the **Arch OS-native layer only**: `bootstrap.sh`,
 
 ### Added
 
+- **A full bootstrap now installs every tool `core-doctor` checks for.** viddy, carapace
+  and op used to be a printed `paru -S …` hint. They are now SHA-256-checked downloads into
+  `~/.local/bin` (viddy from Core's table, the other two from the new
+  `install/tool-assets.tsv`), skipped when already on PATH. ouch, jnv, lnav, gping,
+  hyperfine, watchexec, shellcheck, shfmt and git-absorb come from pacman, and
+  `os/arch.capabilities` declares `TOOLS_OPTIN=none`, so a missing one shows as ✗.
+- **`unzip` and `luacheck`**, for the editor. Without `unzip`, Mason could not install
+  clangd, stylua, terraform-ls, tflint or kotlin-language-server.
 - **The desktop shows Arch's own wallpaper** (`install/desktop-packages.txt`), so a box
   is recognisable at a glance over RDP.
 - **`./bootstrap.sh --desktop` installs the i3 desktop, reached over RDP**
