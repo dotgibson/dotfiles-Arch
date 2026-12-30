@@ -23,6 +23,9 @@ Entries below therefore cover the **Arch OS-native layer only**: `bootstrap.sh`,
 
 ### Added
 
+- **Steam Decks: `./bootstrap.sh --home-only`** installs everything inside your home folder,
+  with no admin rights. A plain run on SteamOS now stops and says so, because SteamOS replaces
+  its system, and any packages with it, on every update.
 - **A full bootstrap now installs every tool `core-doctor` checks for.** viddy, carapace
   and op used to be a printed `paru -S …` hint. They are now SHA-256-checked downloads into
   `~/.local/bin` (viddy from Core's table, the other two from the new
