@@ -55,6 +55,7 @@ bootstrap.sh — provision an Arch box (desktop or WSL/ArchWSL) and wire up dotf
   ./bootstrap.sh                 full: pacman packages + extras + symlinks
   ./bootstrap.sh --links-only    just (re)create symlinks (no pacman)
   ./bootstrap.sh --dry-run       preview EVERYTHING, change nothing
+  ./bootstrap.sh --home-only     everything in your home folder, no admin rights (SteamOS)
   ./bootstrap.sh --no-flatpak    skip Flathub/GUI apps (WSL, headless/server boxes)
   ./bootstrap.sh --only zsh,nvim link ONLY these Core module groups
   ./bootstrap.sh --skip tmux     link everything EXCEPT these groups
@@ -151,6 +152,13 @@ bootstrap_guard() {
   # Arch DERIVATIVES (EndeavourOS, Manjaro, CachyOS) set their own ID but carry
   # ID_LIKE=arch and a working pacman, so they are accepted with a warning rather
   # than refused — the package list and every alias in os/arch.zsh still apply.
+  # SteamOS says ID_LIKE=arch too, but its system is a read-only image that every update
+  # replaces: pacman fails there, or its packages are gone after the next update.
+  if ((${BLIB_HOME_ONLY:-0} == 0 && BLIB_LINKS_ONLY == 0)) && grep -qE '^ID="?steamos"?$' /etc/os-release 2>/dev/null; then
+    echo "SteamOS replaces its system on every update, so nothing can be installed there." >&2
+    echo "Install into your home folder instead: ./bootstrap.sh --home-only" >&2
+    exit 1
+  fi
   if ! grep -qE '^ID=arch$' /etc/os-release 2>/dev/null; then
     if grep -qE '^ID_LIKE=.*\barch\b' /etc/os-release 2>/dev/null; then
       blib_warn "not Arch proper, but ID_LIKE=arch (a derivative) — continuing; packages.txt assumes Arch repo names"
@@ -404,7 +412,7 @@ install_wsl_conf() {
 bootstrap_closing() { # <degraded 0|1>
   # shellcheck disable=SC2034  # read by the driver's closing line
   BLIB_NEXT_HINT="open a new shell or: exec zsh — then verify with:  core-doctor    (and  core-version  for the vendored Core)"
-  if (($1)); then
+  if (($1 && ${BLIB_HOME_ONLY:-0} == 0)); then
     blib_warn "on a rolling release a package that did not install usually means a rename or a drop — check with"
     blib_warn "  pacman -Ss <name>   /   https://archlinux.org/packages/  and update install/packages.txt"
   fi

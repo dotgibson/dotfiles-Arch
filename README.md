@@ -134,6 +134,17 @@ touching `pacman`), `--no-flatpak`, `--desktop` (also install the i3 desktop, re
 over RDP), `--only`/`--skip` (wire a subset of module
 groups). Run `./bootstrap.sh --help` for the full list.
 
+**On a Steam Deck** (SteamOS), or any Arch box where you have no admin rights, install into
+your home folder instead. SteamOS replaces its system on every update, so packages do not
+last there:
+
+```bash
+./bootstrap.sh --home-only
+```
+
+It downloads the tools into `~/.local`, checks each one's SHA-256, and never asks for a
+password. Open a new terminal afterwards. Later runs remember the choice.
+
 Local checks live in the root `Makefile`, which speaks the fleet-wide `make`
 vocabulary ([dotfiles-core#691][vocab]): `make lint` runs the same gate as CI,
 `make test` runs the `test/` suite, `make dry-run` previews a full bootstrap,
